@@ -1,0 +1,23 @@
+trigger:
+  branches:
+    include:
+      - feature/3tier
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- checkout: self
+
+- script: |
+    terraform version
+  displayName: "Terraform Version"
+
+- script: |
+    cd dev
+    terraform init -backend=false
+    terraform fmt -check
+    terraform validate
+  displayName: "Terraform Validate"
