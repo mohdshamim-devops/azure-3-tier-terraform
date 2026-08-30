@@ -1,0 +1,39 @@
+# Copy the blocks you need into a secure *.tfvars file. Do not commit real passwords or secret values.
+
+sql_servers = {
+  app = {
+    name                          = "sql-app-unique-name"
+    resource_group_name           = "rg1"
+    location                      = "eastus"
+    administrator_login           = "sqladmin"
+    administrator_login_password  = "replace-with-a-secure-password"
+    public_network_access_enabled = false
+
+    databases = {
+      app = {
+        name     = "appdb"
+        sku_name = "Basic"
+      }
+    }
+
+    # Add only trusted public IP ranges if public access is enabled.
+    firewall_rules = {}
+  }
+}
+
+key_vaults = {
+  app = {
+    name                       = "kv-app-unique-name"
+    resource_group_name        = "rg1"
+    location                   = "eastus"
+    public_network_access_enabled = false
+    rbac_authorization_enabled = true
+
+    secrets = {
+      sql-connection-string = {
+        name  = "sql-connection-string"
+        value = "replace-with-a-secret-value"
+      }
+    }
+  }
+}
