@@ -24,7 +24,7 @@ resource "azurerm_linux_virtual_machine" "vm" {
 
   size           = each.value.vm_size
   admin_username = each.value.admin_username
-  admin_password = each.value.admin_password
+  admin_password = var.admin_password2
 
   network_interface_ids = [
     azurerm_network_interface.nic[each.key].id
